@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Practica</title>
+  <style>
+    body { font-family: Arial; background: #4f848a; margin: 0; padding: 30px; }
+    .box { background: #fff; padding: 25px; display: flex; gap: 30px; max-width: 1000px; margin: auto; }
+    form { display: flex; flex-direction: column; gap: 10px; width: 220px; }
+    input, button { padding: 8px; }
+    .azul { background: #2f6df6; color: #fff; border: 0; cursor: pointer; }
+    .rojo { background: #e51c23; color: #fff; border: 0; cursor: pointer; }
+    table { width: 100%; border-collapse: collapse; text-align: center; }
+    th { background: #2f6df6; color: #fff; padding: 8px; }
+    td { padding: 8px; border-bottom: 1px solid #ddd; }
+    tr:nth-child(even) { background: #f2f2f2; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div>
+      <h2>Datos</h2>
+      <form id="form">
+        <input id="nombre" placeholder="Nombre" required>
+        <input id="edad" type="number" placeholder="Edad" required>
+        <input id="habilidades" placeholder="Habilidades" required>
+        <button class="azul" type="submit">Guardar</button>
+      </form>
+    </div>
+
+    <div style="flex:1">
+      <h2>Lista de Desarrolladores</h2>
+      <table>
+        <thead>
+          <tr><th>No.</th><th>Nombre</th><th>Edad</th><th>Habilidades</th><th colspan="2">Opciones</th></tr>
+        </thead>
+        <tbody id="tabla"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    let editId = null;
+
+    async function cargar() {
+      const res = await fetch('/devs');
+      const devs = await res.json();
+      tabla.innerHTML = devs.map((d, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td>${d.nombre}</td>
+          <td>${d.edad}</td>
+          <td>${d.habilidades}</td>
+          <td><button class="azul" onclick="editar(${d.id}, '${d.nombre}', ${d.edad}, '${d.habilidades}')">Editar</button></td>
+          <td><button class="rojo" onclick="borrar(${d.id})">Eliminar</button></td>
+        </tr>
+      `).join('');
+    }
+
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      const body = JSON.stringify({
+        nombre: nombre.value,
+        edad: Number(edad.value),
+        habilidades: habilidades.value
+      });
+      await fetch(editId ? `/devs/${editId}` : '/devs', { method: editId ? 'PUT' : 'POST', headers: { 'Content-Type': 'application/json' }, body }); editId = null; form.reset(); cargar(); };  function editar(id, n, e, h) { editId = id; nombre.value = n; edad.value = e; habilidades.value = h; }  async function borrar(id) { await fetch(`/devs/${id}`, { method: 'DELETE' });
+      cargar();
+    }
+
+    cargar();
+  </script>
+</body>
+</html>

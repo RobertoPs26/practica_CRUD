@@ -4,16 +4,56 @@
   <meta charset="UTF-8">
   <title>Practica</title>
   <style>
-    body { font-family: Arial; background: #4f848a; margin: 0; padding: 30px; }
-    .box { background: #fff; padding: 25px; display: flex; gap: 30px; max-width: 1000px; margin: auto; }
-    form { display: flex; flex-direction: column; gap: 10px; width: 220px; }
-    input, button { padding: 8px; }
-    .azul { background: #2f6df6; color: #fff; border: 0; cursor: pointer; }
-    .rojo { background: #e51c23; color: #fff; border: 0; cursor: pointer; }
-    table { width: 100%; border-collapse: collapse; text-align: center; }
-    th { background: #2f6df6; color: #fff; padding: 8px; }
-    td { padding: 8px; border-bottom: 1px solid #ddd; }
-    tr:nth-child(even) { background: #f2f2f2; }
+    body {
+      font-family: Arial; 
+      background: #4f848a; 
+      margin: 0; 
+      padding: 30px; 
+    }
+    .box { 
+      background: #fff; 
+      padding: 25px; 
+      display: flex; 
+      gap: 30px; 
+      max-width: 1000px; 
+      margin: auto; 
+    }
+    form { 
+      display: flex; 
+      flex-direction: column; 
+      gap: 10px; 
+      width: 220px; }
+    input, button { 
+      padding: 8px; 
+    }
+    .azul { 
+      background: #2f6df6; 
+      color: #fff; 
+      border: 0; 
+      cursor: pointer; 
+    }
+    .rojo { 
+      background: #e51c23; 
+      color: #fff; 
+      border: 0; 
+      cursor: pointer; 
+    }
+    table { 
+      width: 100%; 
+      border-collapse: collapse; 
+      text-align: center; }
+    th { 
+      background: #2f6df6; 
+      color: #fff; 
+      padding: 8px; 
+    }
+    td { 
+      padding: 8px; 
+      border-bottom: 1px solid #ddd; 
+    }
+    tr:nth-child(even) { 
+      background: #f2f2f2; 
+    }
   </style>
 </head>
 <body>
@@ -32,7 +72,13 @@
       <h2>Lista de Desarrolladores</h2>
       <table>
         <thead>
-          <tr><th>No.</th><th>Nombre</th><th>Edad</th><th>Habilidades</th><th colspan="2">Opciones</th></tr>
+          <tr>
+            <th>No.</th>
+            <th>Nombre</th>
+            <th>Edad</th>
+            <th>Habilidades</th>
+            <th colspan="2">Opciones</th>
+          </tr>
         </thead>
         <tbody id="tabla"></tbody>
       </table>
